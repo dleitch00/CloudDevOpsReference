@@ -1,0 +1,33 @@
+<nav class="navbar navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">SaleCo Browser</a>
+
+    <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbar">
+      <span class="navbar-toggler-icon"></span>
+
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbar">
+      <div class="navbar-nav">
+        <a routerLink="/" routerLinkActive="active"
+           [routerLinkActiveOptions]="{exact: true}"
+           class="nav-link">
+          Dashboard
+        </a>
+        <a routerLink="/products" routerLinkActive="active"
+           [routerLinkActiveOptions]="{exact: true}"
+           class="nav-link">
+          Products
+        </a>
+        <a routerLink="/customers" routerLinkActive="active"
+           [routerLinkActiveOptions]="{exact: true}"
+           class="nav-link">
+          Customers
+        </a>
+      </div>
+
+    </div>
+  </div>
+</nav>

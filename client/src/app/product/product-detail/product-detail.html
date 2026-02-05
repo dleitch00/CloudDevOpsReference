@@ -1,0 +1,118 @@
+
+<main class="container">
+  @if (product() || isNewProduct())
+  {
+    @if (isNewProduct())
+    {
+      <h1 class="mb-4">New Product</h1>
+    }
+    @else
+    {
+      <h1 class="mb-4">
+        Product Details: {{ product()!.description }}
+      </h1>
+    }
+
+    <form class="row gap-3">
+      <div class="col-4">
+        <label for="product-code" class="form-label">Product Code</label>
+        <input class="form-control" id="product-code"
+               name="productCode"
+               [(ngModel)]="modifiedProduct()!.productCode"/>
+      </div>
+
+      <div class="col-8">
+        <label for="product-description" class="form-label">Product Description</label>
+        <input class="form-control" id="product-description"
+               name="description"
+               [(ngModel)]="modifiedProduct()!.description"/>
+      </div>
+
+      <div class="col-3">
+        <label for="product-indate" class="form-label">Product In Date</label>
+        <input class="form-control" id="product-indate"
+               name="inDate" type="date"
+               [(ngModel)]="modifiedProduct()!.inDate"/>
+      </div>
+
+      <div class="col-3">
+        <label for="product-qoh" class="form-label">Quantity On Hand</label>
+        <input class="form-control" id="product-qoh"
+               name="quantityOnHand" type="number" min="0"
+               [(ngModel)]="modifiedProduct()!.quantityOnHand"/>
+      </div>
+
+      <div class="col-3">
+        <label for="product-min" class="form-label">Minimum Stock</label>
+        <input class="form-control" id="product-min"
+               name="quantityOnHand" type="number" min="0"
+               [(ngModel)]="modifiedProduct()!.minimumQuantity"/>
+      </div>
+
+      <div class="col-3">
+        <label for="product-price" class="form-label">Price</label>
+        <input class="form-control" id="product-price"
+               name="price" type="number" step=".01" min="0"
+               [(ngModel)]="modifiedProduct()!.price"/>
+      </div>
+
+      <div class="col-3">
+        <label for="product-discount" class="form-label">Discount</label>
+        <input class="form-control" id="product-discount"
+               name="discount" type="number" min="0" step=".01"
+               [(ngModel)]="modifiedProduct()!.discount"/>
+      </div>
+
+      <div class="col-3">
+        <label for="product-vendor" class="form-label">Vendor Code</label>
+        <input class="form-control" id="product-vendor"
+               name="vendorCode"
+               [(ngModel)]="modifiedProduct()!.vendorCode"/>
+      </div>
+
+      <hr class="my-4"/>
+      <h3 class="text-body">Actions</h3>
+      <div>
+        <button type="button"
+                class="btn btn-success m-2"
+                (click)="saveChanges()">{{ isNewProduct() ? 'Create Product' : 'Save Changes' }}</button>
+
+        @if(!isNewProduct())
+        {
+          <button type="button"
+                  class="btn btn-danger m-2"
+                  (click)="deleteProduct()">
+            Delete Product
+          </button>
+        }
+
+        <button type="button" class="btn btn-warning m-2" (click)="discardChanges()">Discard Changes</button>
+
+        <a routerLink="/products" class="btn btn-secondary m2">
+          Go Back
+        </a>
+      </div>
+    </form>
+  }
+  @else if (errorMessage())
+  {
+    <p class="text-danger">{{ errorMessage() }}</p>
+  }
+  @else
+  {
+    <p>Loading product details</p>
+  }
+
+</main>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto">{{ toastTitle() }}</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+      {{ toastMessage() }}
+    </div>
+  </div>
+</div>

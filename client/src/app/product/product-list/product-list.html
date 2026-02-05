@@ -1,0 +1,54 @@
+
+@if(errorMessage())
+{
+  <p class="text-danger">{{ errorMessage() }}</p>
+}
+@else
+{
+  <button class="btn btn-primary btn-sm float-end me-3 mb-2"
+          (click)="viewProductDetails('')">
+    Add Product
+  </button>
+
+  <table class="table table-striped text-center table-bordered ">
+    <thead>
+    <tr>
+      <th colspan="8" class="fs-2">Products</th>
+    </tr>
+    <tr>
+      <th>Code</th>
+      <th>Description</th>
+      <th>In Date</th>
+      <th>Quantity</th>
+      <th>Minimum Quantity</th>
+      <th>Price</th>
+      <th>Discount</th>
+      <th>Vendor Code</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (product of products() ; track product.productCode)
+      {
+        <tr (click)="viewProductDetails(product.productCode)">
+          <td>{{ product.productCode }}</td>
+          <td>{{ product.description }}</td>
+          <td>{{ product.inDate | date }}</td>
+          <td>{{ product.quantityOnHand }}</td>
+          <td>{{ product.minimumQuantity }}</td>
+          <td>{{ product.price | currency }}</td>
+          <td>{{ product.discount | percent }}</td>
+          <td>{{ product.vendorCode }}</td>
+        </tr>
+      }
+      @empty
+      {
+        <tr>
+          <td colspan="8">
+            No Products Found
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+

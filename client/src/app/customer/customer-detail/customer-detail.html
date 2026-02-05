@@ -1,0 +1,111 @@
+
+<main class="container">
+  @if (customer() || isNewCustomer())
+  {
+    @if (isNewCustomer())
+    {
+      <h1 class="mb-4">New Customer</h1>
+    }
+    @else
+    {
+      <h1 class="mb-4">
+        Customer Details: {{ customer()!.firstName }} {{ customer()!.lastName }}
+      </h1>
+    }
+
+    <form class="row gap-3">
+      <div class="col-4">
+        <label for="customer-code" class="form-label">Customer Code</label>
+        <input class="form-control" id="customer-code"
+               name="customerCode" type="number"
+               [(ngModel)]="modifiedCustomer()!.customerCode"/>
+      </div>
+
+      <div class="col-8">
+        <label for="customer-first" class="form-label">First Name</label>
+        <input class="form-control" id="customer-first"
+               name="firstName"
+               [(ngModel)]="modifiedCustomer()!.firstName"/>
+      </div>
+
+      <div class="col-3">
+        <label for="customer-last" class="form-label">Last Name</label>
+        <input class="form-control" id="customer-last"
+               name="lastName"
+               [(ngModel)]="modifiedCustomer()!.lastName"/>
+      </div>
+
+      <div class="col-3">
+        <label for="customer-initial" class="form-label">Middle Initial</label>
+        <input class="form-control" id="customer-initial"
+               name="initial"
+               [(ngModel)]="modifiedCustomer()!.initial"/>
+      </div>
+
+      <div class="col-3">
+        <label for="customer-areacode" class="form-label">Area Code</label>
+        <input class="form-control" id="customer-areacode"
+               name="areaCode"
+               [(ngModel)]="modifiedCustomer()!.areaCode"/>
+      </div>
+
+      <div class="col-3">
+        <label for="customer-phone" class="form-label">Phone Number</label>
+        <input class="form-control" id="customer-phone"
+               name="phoneNumber"
+               [(ngModel)]="modifiedCustomer()!.phoneNumber"/>
+      </div>
+
+      <div class="col-3">
+        <label for="customer-balance" class="form-label">Balance</label>
+        <input class="form-control" id="customer-balance"
+               name="balance" type="number" min="0" step=".01"
+               [(ngModel)]="modifiedCustomer()!.balance"/>
+      </div>
+
+      <hr class="my-4"/>
+      <h3 class="text-body">Actions</h3>
+      <div>
+        <button type="button"
+                class="btn btn-success m-2"
+                (click)="saveChanges()">{{ isNewCustomer() ? 'Create Customer' : 'Save Changes' }}</button>
+
+        @if(!isNewCustomer())
+        {
+          <button type="button"
+                  class="btn btn-danger m-2"
+                  (click)="deleteCustomer()">
+            Delete Customer
+          </button>
+        }
+
+        <button type="button" class="btn btn-warning m-2" (click)="discardChanges()">Discard Changes</button>
+
+        <a routerLink="/customers" class="btn btn-secondary m2">
+          Go Back
+        </a>
+      </div>
+    </form>
+  }
+  @else if (errorMessage())
+  {
+    <p class="text-danger">{{ errorMessage() }}</p>
+  }
+  @else
+  {
+    <p>Loading customer details</p>
+  }
+
+</main>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="toast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+    <div class="toast-header">
+      <strong class="me-auto">{{ toastTitle() }}</strong>
+      <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+    </div>
+    <div class="toast-body">
+      {{ toastMessage() }}
+    </div>
+  </div>
+</div>

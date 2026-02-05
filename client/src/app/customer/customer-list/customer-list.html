@@ -1,0 +1,53 @@
+
+@if(errorMessage())
+{
+  <p class="text-danger">{{ errorMessage() }}</p>
+}
+@else
+{
+  <button class="btn btn-primary btn-sm float-end me-3 mb-2"
+          (click)="viewCustomerDetails(-1)">
+    Add Customer
+  </button>
+
+  <table class="table table-striped text-center table-bordered ">
+    <thead>
+    <tr>
+      <th colspan="8" class="fs-2">Customers</th>
+    </tr>
+    <tr>
+      <th>Code</th>
+      <th>Last Name</th>
+      <th>First Name</th>
+      <th>Initial</th>
+      <th>Area Code</th>
+      <th>Phone number</th>
+      <th>Balance</th>
+
+    </tr>
+    </thead>
+    <tbody>
+      @for (customer of customers() ; track customer.customerCode)
+      {
+        <tr (click)="viewCustomerDetails(customer.customerCode)">
+          <td>{{ customer.customerCode }}</td>
+          <td>{{ customer.lastName }}</td>
+          <td>{{ customer.firstName }}</td>
+          <td>{{ customer.initial }} </td>
+          <td>({{ customer.areaCode }})</td>
+          <td>{{ customer.phoneNumber}}</td>
+          <td>{{ customer.balance | currency }}</td>
+        </tr>
+      }
+      @empty
+      {
+        <tr>
+          <td colspan="8">
+            No Customers Found
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
+
